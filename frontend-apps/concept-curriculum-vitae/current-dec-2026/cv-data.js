@@ -197,7 +197,7 @@ window.cvData = {
       },
       {
         title: 'BlueSTEAM | Ocean science classroom',
-        meta: '2026 Scientific Research · University of Science and Education – The University of Da Nang',
+        meta: 'Scientific Research Project 2026 · University of Science and Education, The University of Danang',
         links: [{ text: 'bluesteam.webinprogress.click', url: 'https://bluesteam.webinprogress.click/' }],
         period: 'Sep 2026 – Nov 2026',
         scope: 'Developed the entire web application, from interactive lessons in React to session management in NestJS.',
