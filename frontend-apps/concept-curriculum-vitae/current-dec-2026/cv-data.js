@@ -89,7 +89,7 @@ window.cvData = {
       },
       {
         title: 'BlueSTEAM | Lớp học về đại dương',
-        meta: 'Dự án nhóm · Đại học Sư phạm – Đại học Đà Nẵng',
+        meta: 'Nghiên cứu khoa học 2026 · Đại học Sư phạm – Đại học Đà Nẵng',
         links: [{ text: 'bluesteam.webinprogress.click', url: 'https://bluesteam.webinprogress.click/' }],
         period: '09/2026 – 11/2026',
         scope: 'Phụ trách toàn bộ phần web của nhóm, từ giao diện bài học (React) đến API quản lý lớp học (NestJS).',
@@ -197,7 +197,7 @@ window.cvData = {
       },
       {
         title: 'BlueSTEAM | Ocean science classroom',
-        meta: 'Team project · University of Science and Education – The University of Da Nang',
+        meta: '2026 Scientific Research · University of Science and Education – The University of Da Nang',
         links: [{ text: 'bluesteam.webinprogress.click', url: 'https://bluesteam.webinprogress.click/' }],
         period: 'Sep 2026 – Nov 2026',
         scope: 'Developed the entire web application, from interactive lessons in React to session management in NestJS.',

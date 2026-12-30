@@ -47,7 +47,7 @@
 | **05** | **EngPath English Learning** | [`Xlinhx/engpath-english-learning`](https://github.com/Xlinhx/engpath-english-learning) | Private | React, TypeScript, Hono, Cloudflare | Nền tảng học tiếng Anh THPT cá nhân hóa, AI chấm bài và theo dõi tiến độ học sinh. |
 | **06** | **Sử Ký Classroom Game** | [`Xlinhx/su-ky-history-classroom`](https://github.com/Xlinhx/su-ky-history-classroom) | Private | React, Three.js, Cloudflare | Nền tảng lớp học tương tác môn Lịch sử dạng game room, AI sinh câu hỏi và tổng hợp kết quả. |
 | **07** | **Văn Hiến Literature Learning** | [`Xlinhx/van-hoc-ai-learning`](https://github.com/Xlinhx/van-hoc-ai-learning) | Private | React, TypeScript, Cloudflare | Trợ lý học tập và gợi ý phân tích tác phẩm văn học thông qua hỏi đáp và nhập vai nhân vật AI. |
-| **08** | **BlueSTEAM Ocean Science Classroom** | [`Xlinhx/bluesteam`](https://github.com/Xlinhx/bluesteam) | Private | React, TypeScript, Vite, Tailwind CSS, Three.js, NestJS, PostgreSQL | Nền tảng khám phá đại dương cho trẻ và giáo viên, gồm học liệu, hoạt động tương tác, xưởng sáng tạo và biển chung từ tranh quét. |
+| **08** | **BlueSTEAM · Nghiên cứu khoa học 2026** | [`Xlinhx/bluesteam`](https://github.com/Xlinhx/bluesteam) | Private | React, TypeScript, Vite, Tailwind CSS, Three.js, NestJS, PostgreSQL | Phụ trách toàn bộ phần web của nhóm, từ giao diện bài học đến API quản lý lớp học. Học sinh chụp tranh để đưa con vật mình vẽ vào đại dương 3D, giáo viên có thể ẩn hoặc hiện từng hình vẽ trên màn hình chung. |
 
 ---
 

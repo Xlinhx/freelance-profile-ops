@@ -628,17 +628,17 @@
       category: 'education',
       featured: false,
       title: 'BlueSTEAM — Lớp học khám phá đại dương',
-      tag: 'Ocean Science · University Team Project',
-      summary: 'Nền tảng học tập giúp trẻ khám phá đại dương qua học liệu, hoạt động tương tác và xưởng sáng tạo. Giáo viên chuẩn bị nội dung, tổ chức hoạt động và xem dữ liệu từ trải nghiệm của lớp.',
-      time: 'Bản demo',
-      role: 'Phụ trách toàn bộ phần web của nhóm, từ giao diện bài học bằng React đến API quản lý lớp học bằng NestJS và dữ liệu PostgreSQL.',
+      tag: 'Nghiên cứu khoa học 2026 · Đại học Sư phạm – Đại học Đà Nẵng',
+      summary: 'Nền tảng lớp học về đại dương, nơi học sinh chụp tranh để đưa con vật mình vẽ vào đại dương 3D của lớp, còn giáo viên có thể điều khiển hình vẽ trên màn hình chung.',
+      time: 'Nghiên cứu khoa học 2026',
+      role: 'Phụ trách toàn bộ phần web của nhóm, từ giao diện bài học bằng React đến API quản lý lớp học bằng NestJS.',
       demo: 'https://bluesteam.webinprogress.click/',
       cover: '/shared/projects-media/bluesteam/student-home-desktop.webp',
-      solves: 'Trẻ cần một không gian học đại dương có thể vừa quan sát, vừa chơi và vừa tạo ra sản phẩm của riêng mình, trong khi giáo viên cần cách chuẩn bị nội dung và hoạt động theo một luồng rõ ràng.',
+      solves: 'Lớp học cần kết nối hoạt động vẽ trên giấy với trải nghiệm đại dương 3D chung, đồng thời giáo viên cần kiểm soát nội dung hiển thị ngay trong giờ học.',
       architecture: [
-        'Role-based learning flow – tách trải nghiệm học sinh và bàn chuẩn bị bài của giáo viên trong cùng một nền tảng.',
-        'Interactive ocean atlas – tổ chức nội dung theo vùng biển và hoạt động để trẻ khám phá theo tuyến.',
-        'Creative scan-to-ocean flow – nhận tranh sinh vật biển từ giấy quét, tách nền và đưa vào môi trường biển 3D chung.'
+        'Student drawing flow – học sinh chụp tranh bằng điện thoại để đưa con vật mình vẽ vào đại dương 3D của lớp.',
+        'Paper background removal & Three.js motion – tự tách nền giấy và tạo chuyển động cho hình vẽ trong môi trường 3D.',
+        'Shared classroom controls – giáo viên ẩn hoặc hiện lại từng hình vẽ trên màn hình chung ngay trong giờ học.'
       ],
       tech: [
         ['Frontend', ['React', 'TypeScript', 'Vite', 'Tailwind CSS']],
