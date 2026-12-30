@@ -104,14 +104,14 @@
       id: 'fabsolution',
       category: 'ai',
       featured: true,
-      title: 'FabSolution — Giải pháp AI cho Zalo',
+      title: 'ZaloAI — Trợ lý bán hàng trên Zalo',
       tag: 'AI Business · Zalo Automation',
       summary: 'Workspace AI kết nối Zalo để gom hội thoại, đơn hàng, thực đơn, kịch bản và vận hành chăm sóc khách hàng vào một màn hình làm việc thống nhất.',
       time: 'Live product',
       role: 'Kiến trúc sản phẩm & Full-stack AI',
       demo: 'https://zaloai.webinprogress.click/',
       cover: '/shared/projects-media/fab/dashboard-desktop.webp',
-      solves: 'Doanh nghiệp bán hàng qua Zalo OA thường gặp tình trạng thông tin phân mảnh nghiêm trọng: tin nhắn nằm rải rác, nhân viên phải ghi nhớ thủ công thực đơn và giá, dễ bỏ sót đơn hàng giờ cao điểm. FabSolution hợp nhất toàn bộ hội thoại, đơn hàng, AI nhận diện ý định và trạng thái vận hành vào một không gian tập trung.',
+      solves: 'Doanh nghiệp bán hàng qua Zalo OA thường gặp tình trạng thông tin phân mảnh nghiêm trọng: tin nhắn nằm rải rác, nhân viên phải ghi nhớ thủ công thực đơn và giá, dễ bỏ sót đơn hàng giờ cao điểm. ZaloAI hợp nhất toàn bộ hội thoại, đơn hàng, AI nhận diện ý định và trạng thái vận hành vào một không gian tập trung.',
       architecture: [
         'Zalo Bridge Worker – duy trì kết nối WebSocket và Webhook song công bảo mật với hệ sinh thái Zalo OA.',
         'AI Context Engine – phân loại hội thoại tự động, trích xuất ý định đặt món và gợi ý phản hồi chuẩn xác theo menu.',
@@ -430,7 +430,7 @@
       time: 'Live demo',
       role: 'Kiến trúc hệ thống & Full-stack',
       demo: 'https://su-ky.pages.dev/',
-      cover: '/shared/projects-media/suky/landing-desktop.webp',
+      cover: '/shared/projects-media/suky/suky-landing-v2-desktop.webp',
       solves: 'Môn Lịch sử thường bị xem là khô khan, học sinh khó ghi nhớ chuỗi sự kiện dài và giáo viên thiếu công cụ kiểm tra nhanh đầu giờ có tính tương tác cao. Sử Ký biến giáo án thành đấu trường thi đấu tương tác trực tiếp: học sinh tham gia bằng mã PIN không cần tạo tài khoản, AI hỗ trợ sinh câu hỏi theo mức độ nhận thức.',
       architecture: [
         'Browser-side DOCX Parser – trích xuất nội dung bài giảng trực tiếp trên trình duyệt bằng thư viện Mammoth.',
@@ -446,44 +446,44 @@
         {
           title: 'Đấu trường lịch sử 12',
           caption: 'Trang chủ thiết kế phong cách thời không với Three.js, điểm vào nhanh cho học sinh nhập mã phòng thi đấu.',
-          desktop: '/shared/projects-media/suky/landing-desktop.webp',
-          mobile: '/shared/projects-media/suky/landing-mobile.webp'
+          desktop: '/shared/projects-media/suky/suky-landing-v2-desktop.webp',
+          mobile: '/shared/projects-media/suky/suky-landing-v2-mobile.webp'
         },
         {
           title: 'Bảng điều khiển giáo viên',
           caption: 'Trung tâm quản trị phòng thi, theo dõi danh sách lớp học và quản lý các bộ câu hỏi đã duyệt.',
-          desktop: '/shared/projects-media/suky/teacher-dashboard-desktop.webp',
-          mobile: '/shared/projects-media/suky/teacher-dashboard-mobile.webp'
+          desktop: '/shared/projects-media/suky/suky-teacher-dashboard-v2-desktop.webp',
+          mobile: '/shared/projects-media/suky/suky-teacher-dashboard-v2-mobile.webp'
         },
         {
           title: 'Tạo phòng thi & Sinh câu hỏi AI',
           caption: 'Giáo viên chọn bài học, số lượng câu và tỷ lệ nhận thức để AI tạo bản nháp kiểm duyệt trước khi phát đề.',
-          desktop: '/shared/projects-media/suky/teacher-create-room-desktop.webp',
-          mobile: '/shared/projects-media/suky/teacher-create-room-mobile.webp'
+          desktop: '/shared/projects-media/suky/suky-teacher-create-room-v2-desktop.webp',
+          mobile: '/shared/projects-media/suky/suky-teacher-create-room-v2-mobile.webp'
         },
         {
           title: 'Kho nguồn kiến thức',
           caption: 'Quản lý tài liệu lịch sử theo từng chuyên đề, hỗ trợ tải lên tệp Word giáo án để bóc tách tri thức.',
-          desktop: '/shared/projects-media/suky/teacher-sources-desktop.webp',
-          mobile: '/shared/projects-media/suky/teacher-sources-mobile.webp'
+          desktop: '/shared/projects-media/suky/suky-teacher-sources-v2-desktop.webp',
+          mobile: '/shared/projects-media/suky/suky-teacher-sources-v2-mobile.webp'
         },
         {
           title: 'Quản lý phòng thi đấu',
           caption: 'Theo dõi các phòng thi đang mở, số học sinh đang kết nối và trạng thái hoàn thành bài thi.',
-          desktop: '/shared/projects-media/suky/teacher-rooms-desktop.webp',
-          mobile: '/shared/projects-media/suky/teacher-rooms-mobile.webp'
+          desktop: '/shared/projects-media/suky/suky-teacher-rooms-v2-desktop.webp',
+          mobile: '/shared/projects-media/suky/suky-teacher-rooms-v2-mobile.webp'
         },
         {
           title: 'Chế độ thi đấu Tăng tốc',
           caption: 'Giao diện thi đấu của học sinh với đồng hồ đếm ngược kịch tính, phản hồi âm thanh và tính điểm tức thì.',
-          desktop: '/shared/projects-media/suky/student-tang-toc-desktop.webp',
-          mobile: '/shared/projects-media/suky/student-tang-toc-mobile.webp'
+          desktop: '/shared/projects-media/suky/suky-student-tang-toc-v2-desktop.webp',
+          mobile: '/shared/projects-media/suky/suky-student-tang-toc-v2-mobile.webp'
         },
         {
           title: 'Bảng quản trị hệ thống',
           caption: 'Khu vực quản lý danh sách giáo viên, phân bổ tài nguyên AI token và kiểm tra nhật ký vận hành.',
-          desktop: '/shared/projects-media/suky/admin-panel-desktop.webp',
-          mobile: '/shared/projects-media/suky/admin-panel-mobile.webp'
+          desktop: '/shared/projects-media/suky/suky-admin-panel-v2-desktop.webp',
+          mobile: '/shared/projects-media/suky/suky-admin-panel-v2-mobile.webp'
         }
       ]
     },
@@ -566,7 +566,7 @@
       time: 'Live demo',
       role: 'Kiến trúc sản phẩm & Full-stack AI',
       demo: '',
-      cover: '/shared/projects-media/vanhien/home-desktop.webp',
+      cover: '/shared/projects-media/vanhien/vanhien-home-v2-desktop.webp',
       solves: 'Giảng dạy Ngữ văn THPT thường gặp trở ngại khi học sinh khó liên hệ sâu sắc với tâm lý các nhân vật văn học cổ điển, trong khi việc chấm bài luận tự luận đòi hỏi lượng lớn thời gian của giáo viên. Văn Hiến đưa tác phẩm văn học thành không gian tương tác sống động: học sinh đối thoại trực tiếp với nhân vật qua AI, giáo viên có công cụ chấm theo barem điểm Bộ Giáo dục.',
       architecture: [
         'Multi-Role Education Flow – phân quyền độc lập giữa giáo viên quản trị đề thi và học sinh tham gia phòng luyện tập.',
@@ -582,44 +582,105 @@
         {
           title: 'Trang chủ Văn Hiến',
           caption: 'Điểm khởi đầu khám phá kho tàng văn học Việt Nam, kết nối bài giảng truyền thống với công nghệ AI tương tác.',
-          desktop: '/shared/projects-media/vanhien/home-desktop.webp',
-          mobile: '/shared/projects-media/vanhien/home-mobile.webp'
+          desktop: '/shared/projects-media/vanhien/vanhien-home-v2-desktop.webp',
+          mobile: '/shared/projects-media/vanhien/vanhien-home-v2-mobile.webp'
         },
         {
           title: 'Bảng điều khiển giáo viên',
           caption: 'Khu vực quản trị lớp học, theo dõi bài nộp của học sinh và phân tích biểu đồ năng lực theo từng tác phẩm.',
-          desktop: '/shared/projects-media/vanhien/teacher-dashboard-desktop.webp',
-          mobile: '/shared/projects-media/vanhien/teacher-dashboard-mobile.webp'
+          desktop: '/shared/projects-media/vanhien/vanhien-teacher-dashboard-v2-desktop.webp',
+          mobile: '/shared/projects-media/vanhien/vanhien-teacher-dashboard-v2-mobile.webp'
         },
         {
           title: 'Ma trận đề thi Ngữ văn AI',
           caption: 'Hệ thống hỗ trợ giáo viên xây dựng nhanh đề kiểm tra tự luận và trắc nghiệm bám sát cấu trúc đề thi quốc gia.',
-          desktop: '/shared/projects-media/vanhien/teacher-ai-exam-desktop.webp',
-          mobile: '/shared/projects-media/vanhien/teacher-ai-exam-mobile.webp'
+          desktop: '/shared/projects-media/vanhien/vanhien-teacher-exam-bank-v2-desktop.webp',
+          mobile: '/shared/projects-media/vanhien/vanhien-teacher-exam-bank-v2-mobile.webp'
         },
         {
           title: 'Thiết lập nhân vật văn học',
           caption: 'Cấu hình tính cách, bối cảnh tâm lý và nguồn trích dẫn tác phẩm để AI nhập vai chính xác.',
-          desktop: '/shared/projects-media/vanhien/teacher-character-prompt-desktop.webp',
-          mobile: '/shared/projects-media/vanhien/teacher-character-prompt-mobile.webp'
+          desktop: '/shared/projects-media/vanhien/vanhien-teacher-characters-v2-desktop.webp',
+          mobile: '/shared/projects-media/vanhien/vanhien-teacher-characters-v2-mobile.webp'
         },
         {
           title: 'Phòng thi & Bài làm học sinh',
           caption: 'Không gian làm bài kiểm tra trực tuyến có kiểm soát thời gian, chống sao chép và hỗ trợ dàn ý thông minh.',
-          desktop: '/shared/projects-media/vanhien/student-exam-room-desktop.webp',
-          mobile: '/shared/projects-media/vanhien/student-exam-room-mobile.webp'
+          desktop: '/shared/projects-media/vanhien/vanhien-student-exam-room-v2-desktop.webp',
+          mobile: '/shared/projects-media/vanhien/vanhien-student-exam-room-v2-mobile.webp'
         },
         {
           title: 'Đối thoại cùng nhân vật AI',
           caption: 'Trải nghiệm nhập vai độc đáo: học sinh trò chuyện trực tiếp với nhân vật văn học để hiểu sâu động cơ và tâm lý.',
-          desktop: '/shared/projects-media/vanhien/student-character-chat-desktop.webp',
-          mobile: '/shared/projects-media/vanhien/student-character-chat-mobile.webp'
+          desktop: '/shared/projects-media/vanhien/vanhien-student-character-chat-v2-desktop.webp',
+          mobile: '/shared/projects-media/vanhien/vanhien-student-character-chat-v2-mobile.webp'
         },
         {
           title: 'Vũ trụ tác phẩm đa chiều',
           caption: 'Bản đồ tương tác kết nối các tác phẩm văn học theo giai đoạn lịch sử, trào lưu tư tưởng và tác giả.',
-          desktop: '/shared/projects-media/vanhien/student-multiverse-desktop.webp',
-          mobile: '/shared/projects-media/vanhien/student-multiverse-mobile.webp'
+          desktop: '/shared/projects-media/vanhien/vanhien-student-multiverse-v2-desktop.webp',
+          mobile: '/shared/projects-media/vanhien/vanhien-student-multiverse-v2-mobile.webp'
+        }
+      ]
+    },
+    {
+      id: 'bluesteam',
+      category: 'education',
+      featured: false,
+      title: 'BlueSTEAM — Lớp học khám phá đại dương',
+      tag: 'Ocean Science · University Team Project',
+      summary: 'Nền tảng học tập giúp trẻ khám phá đại dương qua học liệu, hoạt động tương tác và xưởng sáng tạo. Giáo viên chuẩn bị nội dung, tổ chức hoạt động và xem dữ liệu từ trải nghiệm của lớp.',
+      time: 'Bản demo',
+      role: 'Phụ trách toàn bộ phần web của nhóm, từ giao diện bài học bằng React đến API quản lý lớp học bằng NestJS và dữ liệu PostgreSQL.',
+      demo: 'https://bluesteam.webinprogress.click/',
+      cover: '/shared/projects-media/bluesteam/student-home-desktop.webp',
+      solves: 'Trẻ cần một không gian học đại dương có thể vừa quan sát, vừa chơi và vừa tạo ra sản phẩm của riêng mình, trong khi giáo viên cần cách chuẩn bị nội dung và hoạt động theo một luồng rõ ràng.',
+      architecture: [
+        'Role-based learning flow – tách trải nghiệm học sinh và bàn chuẩn bị bài của giáo viên trong cùng một nền tảng.',
+        'Interactive ocean atlas – tổ chức nội dung theo vùng biển và hoạt động để trẻ khám phá theo tuyến.',
+        'Creative scan-to-ocean flow – nhận tranh sinh vật biển từ giấy quét, tách nền và đưa vào môi trường biển 3D chung.'
+      ],
+      tech: [
+        ['Frontend', ['React', 'TypeScript', 'Vite', 'Tailwind CSS']],
+        ['Tương tác 3D', ['Three.js']],
+        ['Backend & dữ liệu', ['NestJS', 'PostgreSQL']]
+      ],
+      screens: [
+        {
+          title: 'Học sinh — Trang chủ khám phá',
+          caption: 'Bàn khám phá của học sinh với các lối vào học tập đại dương, mô hình 3D, học liệu, trò chơi và xưởng sáng tạo.',
+          desktop: '/shared/projects-media/bluesteam/student-home-desktop.webp',
+          mobile: '/shared/projects-media/bluesteam/student-home-mobile.webp'
+        },
+        {
+          title: 'Học sinh — Bản đồ học tập',
+          caption: 'Bản đồ đại dương để trẻ chọn vùng khám phá theo tuyến bờ biển, cồn cát, vùng đánh bắt, biển khơi và biển sâu.',
+          desktop: '/shared/projects-media/bluesteam/student-learning-desktop.webp',
+          mobile: '/shared/projects-media/bluesteam/student-learning-mobile.webp'
+        },
+        {
+          title: 'Học sinh — Hoạt động tương tác',
+          caption: 'Danh mục hoạt động cho trẻ lọc theo khám phá 3D, trò chơi, mô phỏng và tình huống.',
+          desktop: '/shared/projects-media/bluesteam/student-interactive-desktop.webp',
+          mobile: '/shared/projects-media/bluesteam/student-interactive-mobile.webp'
+        },
+        {
+          title: 'Học sinh — Xưởng sáng tạo',
+          caption: 'Không gian để trẻ quét tranh, vào phiên bằng mã và tô màu các mẫu sinh vật biển.',
+          desktop: '/shared/projects-media/bluesteam/student-studio-desktop.webp',
+          mobile: '/shared/projects-media/bluesteam/student-studio-mobile.webp'
+        },
+        {
+          title: 'Giáo viên — Bàn chuẩn bị bài',
+          caption: 'Bàn điều khiển cho giáo viên mở học liệu, mô hình 3D, trò chơi, quản lý lớp và biển chung.',
+          desktop: '/shared/projects-media/bluesteam/teacher-home-desktop.webp',
+          mobile: '/shared/projects-media/bluesteam/teacher-home-mobile.webp'
+        },
+        {
+          title: 'Giáo viên — Hoạt động tương tác',
+          caption: 'Thư viện hoạt động để giáo viên xem thử, xem số liệu và chọn trò chơi, mô phỏng hoặc tình huống cho lớp.',
+          desktop: '/shared/projects-media/bluesteam/teacher-interactive-desktop.webp',
+          mobile: '/shared/projects-media/bluesteam/teacher-interactive-mobile.webp'
         }
       ]
     }

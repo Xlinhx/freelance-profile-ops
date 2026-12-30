@@ -1,0 +1,118 @@
+/** Thanh điều khiển: đổi ngôn ngữ, tải hoặc in PDF. Ẩn khi in. */
+.toolbar__download,
+.toolbar__print {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.toolbar__download:hover,
+.toolbar__print:hover { filter: brightness(1.1); text-decoration: none; }
+
+.toolbar {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  max-width: calc(100vw - 32px);
+  font-family: var(--font);
+}
+
+.toolbar__nav {
+  display: flex;
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  background: var(--paper);
+}
+
+.toolbar__nav a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-soft);
+  text-decoration: none;
+}
+
+.toolbar__nav a + a { border-left: 1px solid var(--rule); }
+
+.toolbar__nav a:hover { color: var(--accent); }
+
+.toolbar__nav a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.toolbar__nav svg { width: 13px; height: 13px; }
+
+.toolbar__langs {
+  display: flex;
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  background: var(--paper);
+}
+
+.toolbar button {
+  font: inherit;
+  cursor: pointer;
+}
+
+.toolbar__langs button {
+  padding: 7px 12px;
+  border: 0;
+  background: transparent;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+.toolbar__langs button[aria-pressed="true"] {
+  background: var(--accent);
+  color: #fff;
+}
+
+.toolbar__download svg,
+.toolbar__print svg { width: 14px; height: 14px; }
+
+.toolbar button:focus-visible,
+.toolbar a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media screen and (max-width: 860px) {
+  .toolbar {
+    position: static;
+    max-width: none;
+    margin: 12px auto 0;
+    justify-content: flex-start;
+  }
+
+  .toolbar__nav,
+  .toolbar__langs { max-width: 100%; }
+}
+
+@media screen and (max-width: 420px) {
+  .toolbar { gap: 6px; }
+  .toolbar__nav a,
+  .toolbar__langs button { padding: 7px 9px; }
+  .toolbar__download,
+  .toolbar__print { padding: 7px 11px; }
+}

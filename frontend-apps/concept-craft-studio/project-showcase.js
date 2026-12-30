@@ -205,9 +205,9 @@
       '</div>' +
 
       '<!-- 3. Nút đóng góc trên-phải (✕ Đóng (ESC)) -->' +
-      '<button class="modal-close-pill" data-close-modal type="button" aria-label="Đóng hộp thoại">' +
-        '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>' +
-        '<span>Đóng (ESC)</span>' +
+      '<button class="modal-close-pill" data-back-to-directory type="button" aria-label="Quay lại danh sách dự án">' +
+        '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>' +
+        '<span>Quay lại danh sách</span>' +
       '</button>' +
 
       '<!-- 4. Thanh tiêu đề modal -->' +
@@ -292,7 +292,7 @@
         '</div>' +
         '<div class="modal-footer-actions">' +
           (project.demo ? '<a class="btn-footer-live" href="' + project.demo + '" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg><span>Xem bản chạy</span></a>' : '') +
-          '<button class="btn-footer-close" data-close-modal type="button"><span>Đóng</span></button>' +
+          '<button class="btn-footer-close" data-back-to-directory type="button"><span>Quay lại danh sách</span></button>' +
         '</div>' +
       '</div>';
   }
@@ -385,11 +385,11 @@
       });
     }
 
-    // Close buttons
-    modal.querySelectorAll('[data-close-modal]').forEach(function(btn) {
+    // Return buttons
+    modal.querySelectorAll('[data-back-to-directory]').forEach(function(btn) {
       btn.addEventListener('click', function(e) {
         e.preventDefault();
-        closeProjectDetail();
+        backToProjectsDirectory();
       });
     });
 
@@ -446,15 +446,22 @@
     }
   }
 
+  function backToProjectsDirectory() {
+    closeProjectDetail();
+    openAllProjectsModal();
+  }
+
   function openAllProjectsModal() {
     var modal = document.getElementById('all-projects-modal');
     if (!modal) return;
 
     var body = document.getElementById('all-projects-content');
     if (body) {
-      var validIds = ['dealer', 'conhon', 'nostime', 'engpath', 'fabsolution', 'vanhien', 'suky'];
-      var activeProjects = PROJECT_CASES.filter(function(p) {
-        return validIds.indexOf(p.id) !== -1;
+      var validIds = ['bluesteam', 'conhon', 'nostime', 'fabsolution', 'dealer', 'engpath', 'suky', 'vanhien'];
+      var activeProjects = validIds.map(function(id) {
+        return getProject(id);
+      }).filter(function(project) {
+        return Boolean(project);
       });
       var html = '<div class="all-projects-grid">';
       activeProjects.forEach(function(p, i) {
@@ -564,31 +571,37 @@
       });
     }
 
-    // Attach card click handlers in section 2
-    document.querySelectorAll('.project-card[data-project]').forEach(function(card) {
-      card.addEventListener('click', function() {
-        openProjectDetail(card.dataset.project);
-      });
-      card.addEventListener('keydown', function(e) {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          openProjectDetail(card.dataset.project);
-        }
-      });
-    });
+  });
 
-    // Attach "Tất cả dự án" button
-    var allBtn = document.getElementById('open-all-projects-btn');
-    if (allBtn) {
-      allBtn.addEventListener('click', function() {
-        openAllProjectsModal();
-      });
+  // Use delegation so cards remain interactive during initial loading and
+  // after the directory is rebuilt dynamically.
+  document.addEventListener('click', function(e) {
+    var allButton = e.target.closest && e.target.closest('#open-all-projects-btn');
+    if (allButton) {
+      e.preventDefault();
+      openAllProjectsModal();
+      return;
     }
+
+    var projectCard = e.target.closest && e.target.closest('.project-card[data-project], .directory-card[data-project]');
+    if (projectCard) {
+      e.preventDefault();
+      openProjectDetail(projectCard.getAttribute('data-project'));
+    }
+  });
+
+  document.addEventListener('keydown', function(e) {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    var projectCard = e.target.closest && e.target.closest('.project-card[data-project], .directory-card[data-project]');
+    if (!projectCard) return;
+    e.preventDefault();
+    openProjectDetail(projectCard.getAttribute('data-project'));
   });
 
   // Export functions to window
   window.openProjectDetail = openProjectDetail;
   window.closeProjectDetail = closeProjectDetail;
+  window.backToProjectsDirectory = backToProjectsDirectory;
   window.openAllProjectsModal = openAllProjectsModal;
   window.closeAllProjectsModal = closeAllProjectsModal;
 

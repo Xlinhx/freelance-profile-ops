@@ -193,7 +193,7 @@
       render();
     };
 
-    image.src = 'assets/scenes/s03-jade-fan-daylight.webp';
+    image.src = '/assets/scenes/s03-jade-fan-daylight.webp';
 
     window.addEventListener('resize', resize, { passive: true });
     resize();

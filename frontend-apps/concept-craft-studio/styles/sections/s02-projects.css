@@ -5,9 +5,10 @@
  */
 
 .section-projects {
+  scroll-margin-top: 76px;
   position: relative;
   background-color: #EDE8DF;
-  background-image: url('/studio/assets/scenes/s02_master_stage_clean.webp?v=30');
+  background-image: url('/assets/scenes/s02_master_stage_clean.webp?v=30');
   background-size: cover;
   background-position: center bottom;
   background-repeat: no-repeat;
@@ -155,6 +156,8 @@
 
 /* Thẻ dự án chuẩn mực */
 .project-card {
+  text-decoration: none;
+  color: inherit;
   background-color: #FAF8F4;
   border: 1px solid rgba(220, 212, 202, 0.75);
   border-radius: 20px;
@@ -269,7 +272,7 @@
 
 .project-summary-sub {
   font-size: 13px;
-  color: #7B8C85;
+  color: #526B64;
   font-weight: 500;
 }
 
@@ -356,6 +359,7 @@
 }
 
 .btn-editorial-all {
+  text-decoration: none;
   display: inline-flex;
   align-items: center;
   gap: 10px;
@@ -772,7 +776,7 @@
 
   .project-summary-sub {
     font-size: 13px;
-    color: #7A8D86;
+    color: #526B64;
     font-weight: 500;
   }
 

@@ -1,401 +1,275 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>InitForge — CV Portfolio</title>
-    <meta name="description" content="Nguyễn Xuân Lĩnh — Fullstack Developer. CV versions and portfolio.">
+    <title>Nguyen Xuan Linh — CV</title>
+    <meta name="description" content="CV versions for Nguyen Xuan Linh, Full-Stack Developer. Open the current December 2026 CV or an earlier archive in English or Vietnamese.">
+    <meta name="theme-color" content="#102b37">
     <link rel="icon" type="image/svg+xml" href="../shared/identity/favicon.svg">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-
-        :root {
-            --navy: #1e3a5f;
-            --navy-light: #2d4a6f;
-            --gold: #c9a962;
-            --bg: #f8f9fa;
-            --white: #ffffff;
-            --text: #1a1a1a;
-            --text-body: #555;
-            --text-meta: #888;
+        *, *::before, *::after { box-sizing: border-box; }
+        :root { --ink: #102b37; --ink-soft: #2b4854; --muted: #526871; --bg: #eef2f1; --paper: #ffffff; --line: #cbd9da; --mist: #dfe9e8; --accent: #b74728; --accent-bright: #ff9575; }
+        html { min-width: 320px; background: var(--bg); }
+        body { margin: 0; min-height: 100vh; color: var(--ink); background: linear-gradient(#f6f9f8, var(--bg) 300px); font-family: "Be Vietnam Pro", sans-serif; -webkit-font-smoothing: antialiased; }
+        h1, h2, p { margin: 0; }
+        a { color: inherit; }
+        svg { display: block; }
+        .shell { width: min(100% - 40px, 1040px); margin: 0 auto; padding: 32px 0 44px; }
+        .skip-link { position: fixed; top: 10px; left: 10px; z-index: 10; padding: 10px 14px; border-radius: 8px; color: var(--paper); background: var(--ink); font-size: 0.78rem; font-weight: 700; text-decoration: none; transform: translateY(-180%); transition: transform 0.18s ease; }
+        .skip-link:focus { transform: translateY(0); }
+        .header { display: flex; align-items: flex-start; justify-content: space-between; gap: 28px; padding-bottom: 26px; border-bottom: 1px solid var(--line); }
+        h1 { font-size: clamp(2rem, 4vw, 3rem); font-weight: 700; letter-spacing: -0.045em; line-height: 1.05; }
+        .role { display: flex; flex-wrap: wrap; gap: 4px 8px; margin-top: 8px; color: var(--ink-soft); font-size: 0.88rem; font-weight: 500; }
+        .role__dot { color: var(--accent); }
+        .header-tools { display: flex; flex-direction: column; align-items: flex-end; gap: 14px; padding-top: 4px; }
+        .language { display: inline-flex; gap: 2px; padding: 3px; border-radius: 999px; background: var(--mist); }
+        .language a { display: grid; place-items: center; min-width: 44px; min-height: 34px; padding: 0 10px; border-radius: 999px; color: var(--muted); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.06em; text-decoration: none; transition: color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease; }
+        .language a:hover { color: var(--ink); background: rgba(255, 255, 255, 0.75); }
+        .language a[aria-current="page"] { color: var(--paper); background: var(--ink); box-shadow: 0 4px 12px rgba(16, 43, 55, 0.18); }
+        .profile-links { display: flex; flex-wrap: wrap; gap: 4px 18px; }
+        .profile-links a { padding: 6px 0; border-bottom: 1px solid transparent; color: var(--muted); font-size: 0.75rem; font-weight: 600; text-decoration: none; transition: color 0.2s ease, border-color 0.2s ease; }
+        .profile-links a:hover { color: var(--ink); border-color: var(--ink); }
+        .language a:focus-visible, .profile-links a:focus-visible, .cv-card:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+        .versions { margin-top: 26px; }
+        .cv-card { display: grid; align-items: center; text-decoration: none; transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease, background 0.22s ease; }
+        .cv-card--featured { grid-template-columns: auto minmax(0, 1fr) auto; gap: 28px; padding: 30px 32px; border: 1px solid #173b49; border-radius: 20px; color: var(--paper); background: var(--ink); box-shadow: 0 18px 42px rgba(16, 43, 55, 0.15); }
+        .cv-card--featured:hover { transform: translateY(-2px); box-shadow: 0 24px 52px rgba(16, 43, 55, 0.22); }
+        .cv-card--featured .card-date { display: grid; justify-items: center; padding-right: 28px; border-right: 1px solid rgba(255, 255, 255, 0.16); }
+        .card-month { color: var(--accent-bright); font-size: 3.4rem; font-weight: 700; letter-spacing: -0.06em; line-height: 0.9; }
+        .card-year { margin-top: 6px; color: #c4d4d8; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.12em; }
+        .card-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+        .badge { display: inline-flex; align-items: center; min-height: 23px; padding: 3px 9px; border-radius: 999px; color: var(--ink); background: var(--accent-bright); font-size: 0.61rem; font-weight: 800; letter-spacing: 0.1em; line-height: 1.2; text-transform: uppercase; }
+        .cv-card--featured .card-updated { color: #c4d4d8; font-size: 0.71rem; font-weight: 500; }
+        .cv-card--featured h2 { margin-top: 10px; font-size: clamp(1.55rem, 2.5vw, 2rem); font-weight: 700; letter-spacing: -0.035em; line-height: 1.16; }
+        .card-summary { max-width: 520px; margin-top: 9px; color: #cbd9dd; font-size: 0.84rem; line-height: 1.6; }
+        .card-action { display: inline-flex; align-items: center; gap: 10px; color: var(--paper); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap; }
+        .action-mark { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; color: var(--ink); background: var(--accent-bright); transition: transform 0.22s ease, color 0.22s ease, background 0.22s ease, border-color 0.22s ease; }
+        .action-mark svg { width: 17px; height: 17px; }
+        .cv-card--featured:hover .action-mark { color: var(--ink); background: var(--paper); transform: translateX(3px); }
+        .earlier-label { margin: 22px 0 9px; color: var(--muted); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase; }
+        .archive-list { display: grid; gap: 9px; }
+        .cv-card--archive { grid-template-columns: 84px minmax(0, 1fr) auto; gap: 20px; padding: 15px 24px; border: 1px solid var(--line); border-radius: 14px; color: var(--ink); background: rgba(255, 255, 255, 0.8); }
+        .cv-card--archive:hover { border-color: #98adb0; background: var(--paper); box-shadow: 0 10px 24px rgba(16, 43, 55, 0.07); transform: translateY(-2px); }
+        .cv-card--archive .card-date { display: flex; align-items: baseline; gap: 6px; }
+        .cv-card--archive .card-month { color: var(--ink); font-size: 1.6rem; letter-spacing: -0.04em; line-height: 1; }
+        .cv-card--archive .card-year { margin: 0; color: var(--muted); font-size: 0.66rem; letter-spacing: 0.06em; }
+        .archive-heading { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+        .cv-card--archive h2 { font-size: 1.05rem; font-weight: 700; letter-spacing: -0.025em; line-height: 1.25; }
+        .badge--archive { color: var(--ink-soft); background: var(--mist); }
+        .cv-card--archive .card-updated { margin-top: 4px; color: var(--muted); font-size: 0.7rem; }
+        .cv-card--archive .card-action { color: var(--ink-soft); font-size: 0.66rem; }
+        .cv-card--archive .action-mark { width: 34px; height: 34px; border: 1px solid var(--line); color: var(--ink); background: transparent; }
+        .cv-card--archive:hover .action-mark { border-color: var(--ink); color: var(--paper); background: var(--ink); transform: translateX(3px); }
+        @media (max-width: 640px) {
+          .shell { width: min(100% - 32px, 1040px); padding: 20px 0 36px; }
+          .header { flex-direction: column; gap: 16px; padding-bottom: 17px; }
+          h1 { font-size: clamp(1.78rem, 8.8vw, 2.5rem); }
+          .role { margin-top: 7px; font-size: 0.8rem; }
+          .header-tools { width: 100%; flex-direction: row; align-items: center; justify-content: space-between; gap: 12px; padding-top: 0; }
+          .profile-links { gap: 4px 13px; }
+          .profile-links a { padding: 8px 0; font-size: 0.7rem; }
+          .versions { margin-top: 19px; }
+          .cv-card--featured { grid-template-columns: auto minmax(0, 1fr); gap: 16px 18px; padding: 21px 22px; border-radius: 16px; }
+          .cv-card--featured .card-date { align-self: start; padding-right: 16px; }
+          .cv-card--featured .card-month { font-size: 2.7rem; }
+          .cv-card--featured .card-meta { grid-column: 1 / -1; }
+          .cv-card--featured h2 { font-size: 1.55rem; }
+          .card-summary { font-size: 0.82rem; line-height: 1.55; }
+          .cv-card--featured .card-action { grid-column: 2; justify-self: start; }
+          .earlier-label { margin-top: 19px; margin-bottom: 8px; }
+          .cv-card--archive { grid-template-columns: 44px minmax(0, 1fr) auto; gap: 12px; padding: 14px 16px; }
+          .cv-card--archive .card-date { flex-direction: column; align-items: flex-start; gap: 2px; }
+          .cv-card--archive .card-month { font-size: 1.45rem; }
+          .cv-card--archive h2 { font-size: 0.95rem; }
         }
-
-        body {
-            font-family: 'Inter', -apple-system, sans-serif;
-            background: var(--bg);
-            color: var(--text);
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 40px 20px;
-            -webkit-font-smoothing: antialiased;
+        @media (max-width: 420px) {
+          .cv-card--featured { padding: 19px; gap: 14px 16px; }
+          .cv-card--featured h2 { font-size: 1.48rem; }
+          .cv-card--featured .card-month { font-size: 2.5rem; }
+          .card-summary { font-size: 0.79rem; }
+          .cv-card--archive { gap: 10px; padding: 13px 14px; }
         }
-
-        .page {
-            max-width: 560px;
-            width: 100%;
-        }
-
-        /* Header */
-        .page-header {
-            text-align: center;
-            margin-bottom: 40px;
-            animation: fadeIn 0.6s ease;
-        }
-
-        .page-header h1 {
-            font-size: 28px;
-            font-weight: 700;
-            color: var(--navy);
-            margin-bottom: 6px;
-        }
-
-        .page-header .subtitle {
-            font-size: 14px;
-            color: var(--text-body);
-            font-weight: 400;
-        }
-
-        .page-header .links {
-            margin-top: 14px;
-            display: flex;
-            justify-content: center;
-            gap: 20px;
-            font-size: 13px;
-        }
-
-        .page-header .links a {
-            color: var(--navy);
-            text-decoration: none;
-            display: flex;
-            align-items: center;
-            gap: 5px;
-            transition: color 0.2s;
-        }
-
-        .page-header .links a:hover {
-            color: var(--gold);
-        }
-
-        .page-header .links svg {
-            width: 14px;
-            height: 14px;
-        }
-
-        .lang-switch {
-            margin: 18px auto 0;
-            display: inline-flex;
-            border: 1px solid #d8dde3;
-            border-radius: 8px;
-            overflow: hidden;
-            background: var(--white);
-        }
-
-        .lang-switch a {
-            min-width: 48px;
-            padding: 8px 12px;
-            color: var(--text-body);
-            text-decoration: none;
-            font-size: 12px;
-            font-weight: 700;
-        }
-
-        .lang-switch a.active {
-            background: var(--navy);
-            color: var(--white);
-        }
-
-        /* Cards */
-        .cv-cards {
-            display: flex;
-            flex-direction: column;
-            gap: 16px;
-        }
-
-        .cv-card {
-            background: var(--white);
-            border: 1px solid #e8e8e8;
-            border-radius: 12px;
-            padding: 28px 32px;
-            text-decoration: none;
-            color: inherit;
-            transition: all 0.3s ease;
-            position: relative;
-            overflow: hidden;
-            animation: fadeInUp 0.5s ease forwards;
-            opacity: 0;
-        }
-
-        .cv-card:nth-child(1) { animation-delay: 0.1s; }
-        .cv-card:nth-child(2) { animation-delay: 0.2s; }
-
-        .cv-card::before {
-            content: '';
-            position: absolute;
-            left: 0;
-            top: 0;
-            bottom: 0;
-            width: 3px;
-            background: var(--navy);
-            transform: scaleY(0);
-            transition: transform 0.3s ease;
-            transform-origin: bottom;
-        }
-
-        .cv-card:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 8px 32px rgba(30, 58, 95, 0.1);
-            border-color: #d0d0d0;
-        }
-
-        .cv-card:hover::before {
-            transform: scaleY(1);
-        }
-
-        .cv-card-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            margin-bottom: 8px;
-        }
-
-        .cv-card h3 {
-            font-size: 16px;
-            font-weight: 600;
-            color: var(--text);
-        }
-
-        .cv-badge {
-            font-size: 10px;
-            font-weight: 600;
-            padding: 3px 10px;
-            border-radius: 20px;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            white-space: nowrap;
-        }
-
-        .badge-latest {
-            background: linear-gradient(135deg, var(--navy), var(--navy-light));
-            color: var(--white);
-        }
-
-        .badge-archive {
-            background: #f0f0f0;
-            color: var(--text-meta);
-        }
-
-        .cv-card-meta {
-            font-size: 12px;
-            color: var(--text-meta);
-            margin-bottom: 10px;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .cv-card-meta svg {
-            width: 13px;
-            height: 13px;
-            opacity: 0.6;
-        }
-
-        .cv-card p {
-            font-size: 13px;
-            color: var(--text-body);
-            line-height: 1.6;
-        }
-
-        .cv-card .arrow {
-            position: absolute;
-            right: 28px;
-            top: 50%;
-            transform: translateY(-50%) translateX(0);
-            opacity: 0;
-            transition: all 0.3s ease;
-            color: var(--navy);
-        }
-
-        .cv-card:hover .arrow {
-            opacity: 1;
-            transform: translateY(-50%) translateX(4px);
-        }
-
-        /* Footer */
-        .page-footer {
-            text-align: center;
-            margin-top: 40px;
-            font-size: 11px;
-            color: var(--text-meta);
-            animation: fadeIn 0.6s ease 0.3s forwards;
-            opacity: 0;
-        }
-
-        /* Animations */
-        @keyframes fadeIn {
-            from { opacity: 0; }
-            to { opacity: 1; }
-        }
-
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(16px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
         @media (prefers-reduced-motion: reduce) {
-            .cv-card, .page-header, .page-footer {
-                animation: none;
-                opacity: 1;
-            }
-            .cv-card:hover { transform: none; }
-            .cv-card::before { transition: none; }
-        }
-
-        @media (max-width: 480px) {
-            .cv-card { padding: 20px 24px; }
-            .page-header h1 { font-size: 24px; }
+          *, *::before, *::after { transition: none !important; }
+          .skip-link:focus { transform: none; }
         }
     </style>
 </head>
 <body>
-    <div class="page">
-        <header class="page-header">
-            <h1>Nguyễn Xuân Lĩnh</h1>
-            <p class="subtitle">Fullstack Developer — Đà Nẵng, Việt Nam</p>
-            <div class="links">
-                <a href="https://github.com/initforge" target="_blank">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
-                    </svg>
-                    GitHub
-                </a>
-                <a href="https://linkedin.com/in/linhnx-dev" target="_blank">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
-                        <rect x="2" y="9" width="4" height="12"></rect>
-                        <circle cx="4" cy="4" r="2"></circle>
-                    </svg>
-                    LinkedIn
-                </a>
+    <a class="skip-link" href="#versions">Skip to CV versions</a>
+
+    <div class="shell">
+        <header class="header">
+            <div class="identity">
+                <h1 data-i18n="name">Nguyen Xuan Linh</h1>
+                <p class="role">
+                    <span data-i18n="role">Full-Stack Developer</span>
+                    <span class="role__dot" aria-hidden="true">·</span>
+                    <span data-i18n="place">Da Nang, Vietnam</span>
+                </p>
             </div>
-            <nav class="lang-switch" aria-label="Language switch">
-                <a href="?lang=vi" data-lang="vi">VI</a>
-                <a href="?lang=en" data-lang="en">EN</a>
-            </nav>
+
+            <div class="header-tools">
+                <nav class="language" aria-label="CV language" data-aria="languageLabel">
+                    <a href="?lang=en" hreflang="en" lang="en" data-lang="en" aria-current="page">EN</a>
+                    <a href="?lang=vi" hreflang="vi" lang="vi" data-lang="vi">VI</a>
+                </nav>
+                <nav class="profile-links" aria-label="Profile links" data-aria="profileLabel">
+                    <a href="/">Portfolio</a>
+                    <a href="https://github.com/Xlinhx" target="_blank" rel="noopener noreferrer">GitHub</a>
+                    <a href="https://www.linkedin.com/in/linhnx-dev" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                </nav>
+            </div>
         </header>
 
-        <div class="cv-cards">
-            <a href="current-march-2026/cv-2026-03.html" class="cv-card" data-cv-latest>
-                <div class="cv-card-header">
-                    <h3>CV — Tháng 3/2026</h3>
-                    <span class="cv-badge badge-latest">Mới nhất</span>
-                </div>
-                <div class="cv-card-meta">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <circle cx="12" cy="12" r="10"></circle>
-                        <polyline points="12 6 12 12 16 14"></polyline>
-                    </svg>
-                    Cập nhật: 19/03/2026
-                </div>
-                <p>Fullstack Developer — 2 hệ thống production live, NestJS + Next.js + PostgreSQL + Docker. Bao gồm dự án mới và skills cập nhật.</p>
-                <span class="arrow">→</span>
-            </a>
+        <main>
+            <section class="versions" id="versions" aria-label="CV versions" data-aria="versionsLabel">
+                <a href="current-dec-2026/cv-2026-12.html?lang=en" class="cv-card cv-card--featured" data-cv-card="dec">
+                    <div class="card-date" aria-hidden="true">
+                        <span class="card-month" data-card-month>12</span>
+                        <span class="card-year" data-card-year>2026</span>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-meta">
+                            <span class="badge" data-card-badge>Latest</span>
+                            <span class="card-updated" data-card-updated>Updated December 21, 2026</span>
+                        </div>
+                        <h2 data-card-title>December 2026 CV</h2>
+                        <p class="card-summary" data-card-summary>Current CV covering full-stack web work, selected projects and technical skills. Available in English and Vietnamese.</p>
+                    </div>
+                    <span class="card-action">
+                        <span data-card-action>Open CV</span>
+                        <span class="action-mark">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m14 7 5 5-5 5"/></svg>
+                        </span>
+                    </span>
+                </a>
 
-            <a href="archive-jan-2026/cv-2026-01.html" class="cv-card" data-cv-archive>
-                <div class="cv-card-header">
-                    <h3>CV — Tháng 1/2026</h3>
-                    <span class="cv-badge badge-archive">Lưu trữ</span>
-                </div>
-                <div class="cv-card-meta">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <circle cx="12" cy="12" r="10"></circle>
-                        <polyline points="12 6 12 12 16 14"></polyline>
-                    </svg>
-                    Cập nhật: Tháng 1/2026
-                </div>
-                <p>Phiên bản gốc — Software Developer với các mini projects. Bản đầu tiên public trên web.</p>
-                <span class="arrow">→</span>
-            </a>
-        </div>
+                <p class="earlier-label" id="earlier" data-i18n="earlier">Earlier versions</p>
+                <div class="archive-list" aria-labelledby="earlier">
+                    <a href="current-march-2026/cv-2026-03.html?lang=en" class="cv-card cv-card--archive" data-cv-card="mar">
+                        <div class="card-date" aria-hidden="true">
+                            <span class="card-month" data-card-month>03</span>
+                            <span class="card-year" data-card-year>2026</span>
+                        </div>
+                        <div class="card-content">
+                            <div class="archive-heading">
+                                <h2 data-card-title>March 2026 CV</h2>
+                                <span class="badge badge--archive" data-card-badge>Archive</span>
+                            </div>
+                            <p class="card-updated" data-card-updated>Updated March 19, 2026</p>
+                        </div>
+                        <span class="card-action">
+                            <span data-card-action>Open CV</span>
+                            <span class="action-mark">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m14 7 5 5-5 5"/></svg>
+                            </span>
+                        </span>
+                    </a>
 
-        <footer class="page-footer">
-            <p>initforge · github.com/initforge</p>
-        </footer>
+                    <a href="archive-jan-2026/cv-2026-01.html?lang=en" class="cv-card cv-card--archive" data-cv-card="jan">
+                        <div class="card-date" aria-hidden="true">
+                            <span class="card-month" data-card-month>01</span>
+                            <span class="card-year" data-card-year>2026</span>
+                        </div>
+                        <div class="card-content">
+                            <div class="archive-heading">
+                                <h2 data-card-title>January 2026 CV</h2>
+                                <span class="badge badge--archive" data-card-badge>Archive</span>
+                            </div>
+                            <p class="card-updated" data-card-updated>Updated January 2026</p>
+                        </div>
+                        <span class="card-action">
+                            <span data-card-action>Open CV</span>
+                            <span class="action-mark">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m14 7 5 5-5 5"/></svg>
+                            </span>
+                        </span>
+                    </a>
+                </div>
+            </section>
+        </main>
     </div>
+
     <script>
         (function () {
+            "use strict";
+
             var copy = {
-                vi: {
-                    title: "InitForge — CV Portfolio",
-                    description: "Nguyễn Xuân Lĩnh — Fullstack Developer. CV versions and portfolio.",
-                    name: "Nguyễn Xuân Lĩnh",
-                    subtitle: "Fullstack Developer — Đà Nẵng, Việt Nam",
-                    latestTitle: "CV — Tháng 3/2026",
-                    latestBadge: "Mới nhất",
-                    latestMeta: "Cập nhật: 19/03/2026",
-                    latestText: "Fullstack Developer — 2 hệ thống production live, NestJS + Next.js + PostgreSQL + Docker. Bao gồm dự án mới và skills cập nhật.",
-                    archiveTitle: "CV — Tháng 1/2026",
-                    archiveBadge: "Lưu trữ",
-                    archiveMeta: "Cập nhật: Tháng 1/2026",
-                    archiveText: "Phiên bản gốc — Software Developer với các mini projects. Bản đầu tiên public trên web."
-                },
                 en: {
-                    title: "InitForge — CV Portfolio",
-                    description: "Nguyen Xuan Linh — Fullstack Developer. CV versions and portfolio.",
-                    name: "Nguyen Xuan Linh",
-                    subtitle: "Fullstack Developer — Da Nang, Vietnam",
-                    latestTitle: "CV — March 2026",
-                    latestBadge: "Latest",
-                    latestMeta: "Updated: March 19, 2026",
-                    latestText: "Fullstack Developer — 2 live production systems, NestJS + Next.js + PostgreSQL + Docker. Includes updated projects and skills.",
-                    archiveTitle: "CV — January 2026",
-                    archiveBadge: "Archive",
-                    archiveMeta: "Updated: January 2026",
-                    archiveText: "Original version — Software Developer with mini projects. First public web version."
+                    title: "Nguyen Xuan Linh — CV",
+                    description: "CV versions for Nguyen Xuan Linh, Full-Stack Developer. Open the current December 2026 CV or an earlier archive in English or Vietnamese.",
+                    ui: { name: "Nguyen Xuan Linh", role: "Full-Stack Developer", place: "Da Nang, Vietnam", earlier: "Earlier versions", open: "Open CV", languageLabel: "CV language", profileLabel: "Profile links", versionsLabel: "CV versions" },
+                    cards: {
+                        dec: { href: "current-dec-2026/cv-2026-12.html", month: "12", year: "2026", badge: "Latest", updated: "Updated December 21, 2026", title: "December 2026 CV", summary: "Current CV covering full-stack web work, selected projects and technical skills. Available in English and Vietnamese." },
+                        mar: { href: "current-march-2026/cv-2026-03.html", month: "03", year: "2026", badge: "Archive", updated: "Updated March 19, 2026", title: "March 2026 CV" },
+                        jan: { href: "archive-jan-2026/cv-2026-01.html", month: "01", year: "2026", badge: "Archive", updated: "Updated January 2026", title: "January 2026 CV" }
+                    }
+                },
+                vi: {
+                    title: "Nguyễn Xuân Lĩnh — CV",
+                    description: "Các phiên bản CV của Nguyễn Xuân Lĩnh, Full-Stack Developer. Mở CV tháng 12/2026 hoặc bản lưu trước bằng tiếng Anh hay tiếng Việt.",
+                    ui: { name: "Nguyễn Xuân Lĩnh", role: "Full-Stack Developer", place: "Đà Nẵng, Việt Nam", earlier: "Phiên bản trước", open: "Mở CV", languageLabel: "Ngôn ngữ CV", profileLabel: "Liên kết hồ sơ", versionsLabel: "Các phiên bản CV" },
+                    cards: {
+                        dec: { href: "current-dec-2026/cv-2026-12.html", month: "12", year: "2026", badge: "Mới nhất", updated: "Cập nhật 21/12/2026", title: "CV tháng 12/2026", summary: "CV hiện tại về kinh nghiệm full-stack, dự án tiêu biểu và kỹ năng kỹ thuật. Có bản tiếng Anh và tiếng Việt." },
+                        mar: { href: "current-march-2026/cv-2026-03.html", month: "03", year: "2026", badge: "Lưu trữ", updated: "Cập nhật 19/03/2026", title: "CV tháng 3/2026" },
+                        jan: { href: "archive-jan-2026/cv-2026-01.html", month: "01", year: "2026", badge: "Lưu trữ", updated: "Cập nhật tháng 1/2026", title: "CV tháng 1/2026" }
+                    }
                 }
             };
 
-            var params = new URLSearchParams(window.location.search);
-            var lang = params.get("lang") || localStorage.getItem("cv_lang") || "vi";
-            if (!copy[lang]) lang = "vi";
-            localStorage.setItem("cv_lang", lang);
-            document.cookie = "cv_lang=" + lang + "; Path=/; Max-Age=31536000; SameSite=Lax; Secure";
-            document.documentElement.lang = lang;
-            document.title = copy[lang].title;
-            var meta = document.querySelector('meta[name="description"]');
-            if (meta) meta.setAttribute("content", copy[lang].description);
+            function supported(value) { return value === "en" || value === "vi"; }
 
-            document.querySelector(".page-header h1").textContent = copy[lang].name;
-            document.querySelector(".subtitle").textContent = copy[lang].subtitle;
+            function readPreference() {
+                var stored = null;
+                var match;
+                try { stored = localStorage.getItem("cv_lang"); } catch (error) { stored = null; }
+                if (supported(stored)) { return stored; }
+                match = document.cookie.match(/(?:^|; )cv_lang=(en|vi)(?:;|$)/);
+                return match ? match[1] : null;
+            }
 
-            var latest = document.querySelector("[data-cv-latest]");
-            latest.href = "current-march-2026/cv-2026-03.html?lang=" + lang;
-            latest.querySelector("h3").textContent = copy[lang].latestTitle;
-            latest.querySelector(".cv-badge").textContent = copy[lang].latestBadge;
-            latest.querySelector(".cv-card-meta").lastChild.textContent = " " + copy[lang].latestMeta;
-            latest.querySelector("p").textContent = copy[lang].latestText;
+            function savePreference(language) {
+                var secure = location.protocol === "https:" ? "; Secure" : "";
+                try { localStorage.setItem("cv_lang", language); } catch (error) { /* URL selection still works. */ }
+                try { document.cookie = "cv_lang=" + language + "; Path=/; Max-Age=31536000; SameSite=Lax" + secure; } catch (error) { /* Cookie is optional. */ }
+            }
 
-            var archive = document.querySelector("[data-cv-archive]");
-            archive.href = "archive-jan-2026/cv-2026-01.html?lang=" + lang;
-            archive.querySelector("h3").textContent = copy[lang].archiveTitle;
-            archive.querySelector(".cv-badge").textContent = copy[lang].archiveBadge;
-            archive.querySelector(".cv-card-meta").lastChild.textContent = " " + copy[lang].archiveMeta;
-            archive.querySelector("p").textContent = copy[lang].archiveText;
+            var query = new URLSearchParams(location.search).get("lang");
+            var explicit = supported(query) ? query : null;
+            var language = explicit || readPreference() || "en";
+            var page = copy[language];
 
+            if (explicit) { savePreference(explicit); }
+            document.documentElement.lang = language;
+            document.title = page.title;
+            document.querySelector('meta[name="description"]').setAttribute("content", page.description);
+
+            document.querySelectorAll("[data-i18n]").forEach(function (node) {
+                node.textContent = page.ui[node.dataset.i18n];
+            });
+            document.querySelectorAll("[data-aria]").forEach(function (node) {
+                node.setAttribute("aria-label", page.ui[node.dataset.aria]);
+            });
+            document.querySelectorAll("[data-cv-card]").forEach(function (card) {
+                var item = page.cards[card.dataset.cvCard];
+                card.href = item.href + "?lang=" + language;
+                card.querySelector("[data-card-month]").textContent = item.month;
+                card.querySelector("[data-card-year]").textContent = item.year;
+                card.querySelector("[data-card-badge]").textContent = item.badge;
+                card.querySelector("[data-card-updated]").textContent = item.updated;
+                card.querySelector("[data-card-title]").textContent = item.title;
+                card.querySelector("[data-card-action]").textContent = page.ui.open;
+                if (item.summary) { card.querySelector("[data-card-summary]").textContent = item.summary; }
+            });
             document.querySelectorAll("[data-lang]").forEach(function (link) {
-                link.classList.toggle("active", link.dataset.lang === lang);
-                link.addEventListener("click", function () {
-                    localStorage.setItem("cv_lang", link.dataset.lang);
-                    document.cookie = "cv_lang=" + link.dataset.lang + "; Path=/; Max-Age=31536000; SameSite=Lax; Secure";
-                });
+                if (link.dataset.lang === language) { link.setAttribute("aria-current", "page"); }
+                else { link.removeAttribute("aria-current"); }
+                link.addEventListener("click", function () { savePreference(link.dataset.lang); });
             });
         })();
     </script>

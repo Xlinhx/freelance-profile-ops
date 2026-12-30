@@ -1,0 +1,49 @@
+/** Bản in A4: bỏ nền bàn và thanh điều khiển, giữ tiêu đề mục đi liền nội dung. */
+@page {
+  size: A4;
+  margin: 8mm 13mm;
+}
+
+body { background: #fff; padding: 0; }
+
+.toolbar { display: none; }
+
+.sheet {
+  width: auto;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  box-shadow: none;
+}
+
+body { line-height: 1.28; }
+.cv-section { margin-top: 5pt; }
+.cv-section__title { margin-bottom: 3pt; padding-bottom: 1pt; }
+.cv-header { margin-bottom: 4pt; }
+.cv-role { margin-bottom: 0; }
+.cv-collaboration { margin-bottom: 2pt; }
+.cv-entry { margin-bottom: 5pt; }
+.cv-entry__bullets { margin-top: 1pt; }
+.cv-entry__bullets li { margin-bottom: 0; }
+.cv-entry__scope { margin-top: 1pt; break-after: avoid; }
+.cv-skills { margin-top: 0; }
+.cv-education { margin-bottom: 0; }
+.cv-footer { margin-top: 2pt; }
+
+.cv-section__title,
+.cv-entry__head,
+.cv-entry__title,
+.cv-role { break-after: avoid; }
+
+.cv-footer { break-inside: avoid; }
+
+.cv-entry__bullets { orphans: 2; widows: 2; }
+
+.cv-entry__bullets li,
+.cv-skills li { break-inside: avoid; }
+
+.cv-entry__meta,
+.cv-entry__links,
+.cv-entry__scope { break-before: avoid; }
+
+a[href]::after { content: none; }

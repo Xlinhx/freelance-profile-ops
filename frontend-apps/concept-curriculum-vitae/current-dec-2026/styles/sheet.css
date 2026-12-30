@@ -1,0 +1,212 @@
+/**
+ * CV 12/2026 — trang A4 một cột, chuẩn ATS: chữ thật, tiêu đề mục quen thuộc,
+ * không cột phụ, không biểu tượng trong nội dung. Be Vietnam Pro cho toàn bộ chữ.
+ */
+:root {
+  --ink: #16202b;
+  --ink-soft: #3d4a57;
+  --ink-mute: #5f6b77;
+  --accent: #14532d;
+  --rule: #c9d1d9;
+  --paper: #ffffff;
+  --desk: #e9ecef;
+  --font: 'Be Vietnam Pro', 'Segoe UI', Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0; padding: 0; }
+
+body {
+  background: var(--desk);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 9.5pt;
+  line-height: 1.35;
+  -webkit-font-smoothing: antialiased;
+}
+
+.sheet {
+  width: 210mm;
+  min-height: 297mm;
+  margin: 72px auto 48px;
+  padding: 11mm 14mm 10mm;
+  background: var(--paper);
+  box-shadow: 0 6px 30px rgba(22, 32, 43, 0.12);
+}
+
+a { color: inherit; text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+strong { font-weight: 600; color: var(--ink); }
+
+/* Đầu trang */
+.cv-header { margin-bottom: 7pt; }
+
+.cv-header__name {
+  margin: 0;
+  font-size: 18pt;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+}
+
+.cv-header__headline {
+  margin: 1pt 0 3pt;
+  font-size: 10.2pt;
+  font-weight: 500;
+  color: var(--accent);
+}
+
+.cv-header__contact {
+  margin: 0;
+  font-size: 8.8pt;
+  line-height: 1.45;
+  color: var(--ink-soft);
+  overflow-wrap: anywhere;
+}
+
+.cv-contact-row { display: block; }
+
+.cv-header__contact .sep { color: var(--rule); }
+
+/* Mục */
+.cv-section { margin-top: 7pt; }
+
+.cv-section__title {
+  margin: 0 0 4pt;
+  padding-bottom: 2pt;
+  border-bottom: 1px solid var(--rule);
+  font-size: 9.6pt;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.cv-summary { margin: 0; color: var(--ink-soft); }
+
+/* Vai trò và từng mục */
+.cv-role,
+.cv-entry__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12pt;
+}
+
+.cv-role { margin-bottom: 1pt; }
+.cv-role__title { margin: 0; font-size: 10pt; }
+
+.cv-collaboration {
+  margin: 0 0 4pt;
+  font-size: 8.8pt;
+  color: var(--ink-mute);
+}
+
+.cv-entry { margin: 0 0 5pt; }
+.cv-section .cv-role + .cv-entry { margin-top: 2pt; }
+
+.cv-entry__title {
+  margin: 0;
+  min-width: 0;
+  font-size: 9.4pt;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.cv-entry__period {
+  flex: none;
+  font-size: 8.8pt;
+  font-weight: 500;
+  color: var(--ink-mute);
+  white-space: nowrap;
+}
+
+.cv-entry__meta,
+.cv-entry__links {
+  margin: 1pt 0 0;
+  font-size: 8.8pt;
+  color: var(--ink-mute);
+  overflow-wrap: anywhere;
+}
+
+.cv-entry__links a { color: var(--accent); }
+
+.cv-entry__bullets {
+  margin: 2pt 0 0;
+  padding-left: 13pt;
+}
+
+.cv-entry__bullets li {
+  margin-bottom: 1pt;
+  color: var(--ink-soft);
+}
+
+.cv-entry__bullets li::marker { color: var(--ink-mute); }
+
+.cv-entry__scope {
+  margin: 2pt 0 0;
+}
+
+/* Kỹ năng và học vấn */
+.cv-skills {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--ink-soft);
+}
+
+.cv-skills li { margin-bottom: 1.5pt; }
+
+.cv-edu {
+  margin: 0;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  column-gap: 12pt;
+  color: var(--ink-soft);
+  overflow-wrap: anywhere;
+}
+
+.cv-edu__major {
+  margin: 0;
+  font-size: 9.4pt;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.cv-edu__period {
+  font-size: 8.8pt;
+  font-weight: 500;
+  color: var(--ink-mute);
+  white-space: nowrap;
+}
+
+.cv-edu__school {
+  grid-column: 1 / -1;
+  margin: 1pt 0 0;
+}
+
+.cv-footer {
+  margin-top: 7pt;
+  font-size: 8pt;
+  color: var(--ink-mute);
+  text-align: right;
+}
+
+@media screen and (max-width: 860px) {
+  body { padding: 12px; }
+  .sheet {
+    width: auto;
+    min-height: 0;
+    margin: 0 auto 24px;
+    padding: 24px 20px;
+  }
+  .cv-role,
+  .cv-entry__head { flex-direction: column; gap: 0; }
+  .cv-entry__period { white-space: normal; }
+  .cv-contact-row { display: flex; flex-wrap: wrap; gap: 1px 10px; }
+  .cv-contact-row .sep { display: none; }
+}

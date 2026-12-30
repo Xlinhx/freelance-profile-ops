@@ -18,5 +18,5 @@
 - **Email:** `linhnx.developer@gmail.com`
 - **Số điện thoại / Zalo:** `0932433459`
 - **Public Production Demos:**
-  - `https://conhonannhonbinhdinh.vn` (Cờ Nhơn Folk Game)
+  - `https://conhonannhonbinhdinh.vn` (Cổ Nhơn Folk Game)
   - `https://hienchina.com` (B2B Wholesale Portal)
