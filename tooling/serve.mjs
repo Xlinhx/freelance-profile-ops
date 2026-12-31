@@ -70,6 +70,12 @@ function resolveTargetFile(reqUrl) {
     return path.join(APPS_DIR, 'concept-craft-studio', 'index.html');
   }
 
+  // Project case studies use clean /work/... URLs and open in the shared
+  // modal. Serve the studio shell so the client router can resolve the URL.
+  if (pathname === '/work' || pathname.startsWith('/work/')) {
+    return path.join(APPS_DIR, 'concept-craft-studio', 'index.html');
+  }
+
   // Concept: Curriculum Vitae
   if (pathname.startsWith('/cv/')) {
     const rel = pathname.slice('/cv/'.length);

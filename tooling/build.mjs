@@ -87,6 +87,8 @@ const redirectsContent = `/studio/*  /:splat  301
 /studio    /        301
 /xlinhx/*  /:splat  301
 /xlinhx    /        301
+/work      /  200
+/work/*    /  200
 `;
 fs.writeFileSync(path.join(DIST_DIR, '_redirects'), redirectsContent, 'utf8');
 console.log('📄 Generated dist/_redirects for legacy /studio/ and /xlinhx/ routes');

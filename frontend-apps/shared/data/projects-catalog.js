@@ -102,6 +102,8 @@
   var PROJECT_CASES = [
     {
       id: 'fabsolution',
+      slug: 'zaloai',
+      legacySlugs: ['fabsolution'],
       category: 'ai',
       featured: true,
       title: 'ZaloAI — Trợ lý bán hàng trên Zalo',
@@ -182,6 +184,7 @@
     },
     {
       id: 'dealer',
+      slug: 'hienchina',
       category: 'ecom',
       featured: true,
       title: 'Thương mại điện tử bán sỉ (B2B)',
@@ -258,17 +261,12 @@
           caption: 'Bảng điều khiển cá nhân cho đại lý theo dõi các đơn đặt sỉ, tình trạng giao vận và lịch sử thanh toán.',
           desktop: '/shared/projects-media/dealer/dealer-account-desktop.webp',
           mobile: '/shared/projects-media/dealer/dealer-account-mobile.webp'
-        },
-        {
-          title: 'Giỏ hàng đặt sỉ',
-          caption: 'Giao diện đặt sỉ số lượng lớn, tự động áp dụng bảng giá bậc thang theo khối lượng đơn đặt hàng.',
-          desktop: '/shared/projects-media/dealer/cart-desktop.webp',
-          mobile: '/shared/projects-media/dealer/cart-mobile.webp'
         }
       ]
     },
     {
       id: 'nostime',
+      slug: 'nostime',
       category: 'ecom',
       featured: true,
       title: 'Nostime — Boutique đồng hồ cao cấp',
@@ -276,8 +274,8 @@
       summary: 'Showcase và nền tảng phân phối đồng hồ cao cấp: quản trị từng mã đồng hồ độc bản, tra cứu đơn hàng, danh mục thương hiệu và vận hành Docker trên VPS.',
       time: 'Production',
       role: 'Kiến trúc hệ thống & Full-stack Lead',
-      demo: 'https://nostime-clock.vercel.app/',
-      cover: '/shared/projects-media/nostime/home-desktop.webp',
+      demo: '',
+      cover: '/shared/projects-media/nostime/home-hero-v2-desktop.webp',
       solves: 'Kinh doanh đồng hồ xa xỉ đòi hỏi mỗi chiếc đồng hồ là một dòng dữ liệu độc bản với hồ sơ kiểm định, bảo hành và giá biến động theo thời gian. Nostime xây dựng giao diện bán lẻ tối giản chuẩn boutique Thụy Sĩ, tách biệt hoàn toàn dữ liệu hàng sẵn sàng bán với sổ cái nội bộ.',
       architecture: [
         'Next.js Storefront – giao diện trình diễn sản phẩm đạt độ hoàn thiện cao, tối ưu typography và hiển thị ảnh đa độ phân giải.',
@@ -294,61 +292,62 @@
         {
           title: 'Mặt tiền Boutique đồng hồ',
           caption: 'Không gian trưng bày đồng hồ xa xỉ với typography tinh tế, bộ sưu tập giới hạn và phong cách tối giản.',
-          desktop: '/shared/projects-media/nostime/home-desktop.webp',
-          mobile: '/shared/projects-media/nostime/home-mobile.webp'
+          desktop: '/shared/projects-media/nostime/home-hero-v2-desktop.webp',
+          mobile: '/shared/projects-media/nostime/home-v2-mobile.webp'
         },
         {
           title: 'Bộ sưu tập chế tác',
           caption: 'Danh mục các dòng đồng hồ tuyển chọn từ các nhà chế tác Thụy Sĩ danh tiếng.',
-          desktop: '/shared/projects-media/nostime/collections-desktop.webp',
-          mobile: '/shared/projects-media/nostime/collections-mobile.webp'
+          desktop: '/shared/projects-media/nostime/collections-v2-desktop.webp',
+          mobile: '/shared/projects-media/nostime/collections-v2-mobile.webp'
         },
         {
           title: 'Thương hiệu đối tác',
           caption: 'Giới thiệu các thương hiệu đồng hồ huyền thoại: Rolex, Patek Philippe, Audemars Piguet, Omega.',
-          desktop: '/shared/projects-media/nostime/brands-desktop.webp',
-          mobile: '/shared/projects-media/nostime/brands-mobile.webp'
+          desktop: '/shared/projects-media/nostime/brands-v2-desktop.webp',
+          mobile: '/shared/projects-media/nostime/brands-v2-mobile.webp'
         },
         {
           title: 'Dịch vụ chuyên biệt',
           caption: 'Chính sách thẩm định, ký gửi, bảo dưỡng và tư vấn sưu tầm đồng hồ chuyên nghiệp.',
-          desktop: '/shared/projects-media/nostime/services-desktop.webp',
-          mobile: '/shared/projects-media/nostime/services-mobile.webp'
+          desktop: '/shared/projects-media/nostime/services-v2-desktop.webp',
+          mobile: '/shared/projects-media/nostime/services-v2-mobile.webp'
         },
         {
           title: 'Câu chuyện thương hiệu',
           caption: 'Triết lý gìn giữ giá trị thời gian và niềm đam mê với nghệ thuật chế tác cơ khí vi mô.',
-          desktop: '/shared/projects-media/nostime/about-desktop.webp',
-          mobile: '/shared/projects-media/nostime/about-mobile.webp'
+          desktop: '/shared/projects-media/nostime/about-v2-desktop.webp',
+          mobile: '/shared/projects-media/nostime/about-v2-mobile.webp'
         },
         {
           title: 'Tạp chí thời gian (Journal)',
           caption: 'Các bài viết phân tích chiều sâu về lịch sử phát triển, công nghệ bộ máy và xu hướng sưu tầm.',
-          desktop: '/shared/projects-media/nostime/journal-desktop.webp',
-          mobile: '/shared/projects-media/nostime/journal-mobile.webp'
+          desktop: '/shared/projects-media/nostime/journal-v2-desktop.webp',
+          mobile: '/shared/projects-media/nostime/journal-v2-mobile.webp'
         },
         {
           title: 'Giỏ hàng & Đặt hẹn',
           caption: 'Quy trình chọn mua và đặt lịch hẹn xem đồng hồ trực tiếp tại phòng trưng bày.',
-          desktop: '/shared/projects-media/nostime/cart-desktop.webp',
-          mobile: '/shared/projects-media/nostime/cart-mobile.webp'
+          desktop: '/shared/projects-media/nostime/cart-v2-desktop.webp',
+          mobile: '/shared/projects-media/nostime/cart-v2-mobile.webp'
         },
         {
           title: 'Tra cứu tình trạng đơn hàng',
           caption: 'Cổng tra cứu tiến độ xử lý và hành trình vận chuyển đồng hồ dành cho khách hàng.',
-          desktop: '/shared/projects-media/nostime/lookup-desktop.webp',
-          mobile: '/shared/projects-media/nostime/lookup-mobile.webp'
+          desktop: '/shared/projects-media/nostime/lookup-v2-desktop.webp',
+          mobile: '/shared/projects-media/nostime/lookup-v2-mobile.webp'
         },
         {
           title: 'Liên hệ tư vấn VIP',
           caption: 'Kênh liên hệ trực tiếp với chuyên gia thẩm định và địa chỉ phòng trưng bày Nostime.',
-          desktop: '/shared/projects-media/nostime/contact-desktop.webp',
-          mobile: '/shared/projects-media/nostime/contact-mobile.webp'
+          desktop: '/shared/projects-media/nostime/contact-v2-desktop.webp',
+          mobile: '/shared/projects-media/nostime/contact-v2-mobile.webp'
         }
       ]
     },
     {
       id: 'engpath',
+      slug: 'engpath',
       category: 'ai',
       featured: true,
       title: 'EngPath — Giáo dục tiếng Anh AI',
@@ -407,10 +406,10 @@
           mobile: '/shared/projects-media/engpath/student-roadmap-mobile.webp'
         },
         {
-          title: 'Luyện từ vựng chuyên sâu',
-          caption: 'Thẻ học từ vựng ngữ cảnh tích hợp phiên âm chuẩn, phát âm AI và ví dụ thực tế trong câu.',
-          desktop: '/shared/projects-media/engpath/student-vocab-desktop.webp',
-          mobile: '/shared/projects-media/engpath/student-vocab-mobile.webp'
+          title: 'Bài học Family Life',
+          caption: 'Học sinh lớp 10 chọn phần luyện tập và theo dõi tiến độ ở từng phần của bài học.',
+          desktop: '/shared/projects-media/engpath/student-unit-desktop.webp',
+          mobile: '/shared/projects-media/engpath/student-unit-mobile.webp'
         },
         {
           title: 'Bảng xếp hạng & Thành tích',
@@ -422,6 +421,7 @@
     },
     {
       id: 'suky',
+      slug: 'su-ky',
       category: 'ai',
       featured: true,
       title: 'Sử Ký — Game học Lịch sử với AI',
@@ -489,6 +489,7 @@
     },
     {
       id: 'conhon',
+      slug: 'co-nhon',
       category: 'backend',
       featured: true,
       title: 'Văn hóa dân gian Cổ Nhơn',
@@ -497,7 +498,7 @@
       time: 'Production mùa vụ',
       role: 'Kiến trúc realtime, payment & vận hành',
       demo: 'https://conhonannhonbinhdinh.vn/',
-      cover: '/shared/projects-media/conhon/home-desktop.webp',
+      cover: '/shared/projects-media/conhon/home-v2-desktop.webp',
       solves: 'Trò chơi dân gian Cổ Nhơn (An Nhơn, Bình Định) là nét văn hóa đặc sắc mỗi dịp Tết đến xuân về. Việc ghi tịch thủ công trước đây dễ xảy ra nhầm lẫn số, quá tải hạn mức từng con vật và khó đối soát thanh toán. Dự án số hóa toàn bộ quy trình: người chơi đặt tịch qua web, thanh toán VietQR tự động, theo dõi mở Thai thời gian thực và tra cứu lịch sử minh bạch.',
       architecture: [
         'PostgreSQL Row-level Lock – dùng SELECT FOR UPDATE bảo đảm tính toàn vẹn, tuyệt đối chống bán vượt hạn mức 36 con tịch.',
@@ -514,50 +515,63 @@
       screens: [
         {
           title: 'Trang chủ Cổ Nhơn',
-          caption: 'Cửa ngõ di sản dân gian: giới thiệu mùa chơi, bài vị, đồng hồ đếm ngược phiên mở Thai và tổng quan quy tắc.',
-          desktop: '/shared/projects-media/conhon/home-desktop.webp',
-          mobile: '/shared/projects-media/conhon/home-mobile.webp'
+          caption: 'Cửa ngõ di sản dân gian với phần giới thiệu trò chơi, không khí Tết An Nhơn, quy tắc và các phiên Thai mới nhất.',
+          desktop: '/shared/projects-media/conhon/home-v2-desktop.webp',
+          mobile: '/shared/projects-media/conhon/home-v2-mobile.webp'
         },
         {
-          title: 'Bàn chọn 36 con tịch',
-          caption: 'Giao diện chọn tịch trực quan theo từng hạng bảng với định mức hạn ngạch thời gian thực, chống bán vượt số lượng.',
-          desktop: '/shared/projects-media/conhon/chon-thai-desktop.webp',
-          mobile: '/shared/projects-media/conhon/chon-thai-mobile.webp'
+          title: '40 danh vật Cổ Nhơn',
+          caption: 'Danh mục 40 danh vật được nhóm theo từng tứ, giúp người chơi tra cứu tên gọi và ý nghĩa trước khi tham gia.',
+          desktop: '/shared/projects-media/conhon/bang-danh-vat-v2-desktop.webp',
+          mobile: '/shared/projects-media/conhon/bang-danh-vat-v2-mobile.webp'
         },
         {
-          title: 'Khai mở câu Thai',
-          caption: 'Trưng bày câu thai ẩn ý của phiên chơi, hỗ trợ người chơi suy luận câu đố dân gian trước giờ mở thưởng.',
-          desktop: '/shared/projects-media/conhon/cau-thai-desktop.webp',
-          mobile: '/shared/projects-media/conhon/cau-thai-mobile.webp'
+          title: 'Cách chơi Cổ Nhơn',
+          caption: 'Luồng hướng dẫn giải thích câu Thai, quy trình suy luận và cách tham gia trò chơi dân gian trực tuyến.',
+          desktop: '/shared/projects-media/conhon/cach-choi-v2-desktop.webp',
+          mobile: '/shared/projects-media/conhon/cach-choi-v2-mobile.webp'
         },
         {
-          title: 'Bảng vàng kết quả',
-          caption: 'Công bố kết quả mở thưởng theo từng phiên, tra cứu tịch trúng thưởng minh bạch và thống kê tần suất xuất hiện.',
-          desktop: '/shared/projects-media/conhon/ket-qua-desktop.webp',
-          mobile: '/shared/projects-media/conhon/ket-qua-mobile.webp'
+          title: 'Câu Thai mới nhất',
+          caption: 'Danh sách các phiên Thai theo địa phương, buổi xổ và năm, kết nối trực tiếp sang luồng đặt tịch.',
+          desktop: '/shared/projects-media/conhon/cau-thai-v2-desktop.webp',
+          mobile: '/shared/projects-media/conhon/cau-thai-v2-mobile.webp'
         },
         {
-          title: 'Ý nghĩa 36 con tịch',
-          caption: 'Tư liệu chi tiết về nguồn gốc, quy luật và giá trị văn hóa độc đáo của 36 con tịch Cổ Nhơn An Nhơn.',
-          desktop: '/shared/projects-media/conhon/lich-su-desktop.webp',
-          mobile: '/shared/projects-media/conhon/lich-su-mobile.webp'
+          title: 'Kết quả đã xổ',
+          caption: 'Bảng tra cứu kết quả theo ngày, địa phương và buổi xổ để người chơi đối chiếu minh bạch.',
+          desktop: '/shared/projects-media/conhon/ket-qua-v2-desktop.webp',
+          mobile: '/shared/projects-media/conhon/ket-qua-v2-mobile.webp'
         },
         {
-          title: 'Hướng dẫn quy luật chơi',
-          caption: 'Bản hướng dẫn minh bạch cho người mới bắt đầu về cách thức chọn tịch, tỷ lệ trả thưởng và nhận thưởng.',
-          desktop: '/shared/projects-media/conhon/huong-dan-desktop.webp',
-          mobile: '/shared/projects-media/conhon/huong-dan-mobile.webp'
+          title: 'Bảng thế thân 40 danh vật',
+          caption: 'Bảng đối chiếu 20 cặp danh vật với khả năng tra cứu hai chiều trong hệ thống văn hóa Cổ Nhơn.',
+          desktop: '/shared/projects-media/conhon/the-than-v2-desktop.webp',
+          mobile: '/shared/projects-media/conhon/the-than-v2-mobile.webp'
         },
         {
-          title: 'Cổng đăng nhập đặt tịch',
-          caption: 'Giao diện xác thực bảo mật tài khoản người chơi để tham gia đặt tịch các phiên mở Thai.',
-          desktop: '/shared/projects-media/conhon/dang-nhap-desktop.webp',
-          mobile: '/shared/projects-media/conhon/dang-nhap-mobile.webp'
+          title: 'Sơ đồ hình nhơn',
+          caption: 'Sơ đồ trực quan chỉ vị trí các danh vật trên hình nhơn, hỗ trợ người chơi tra cứu theo vùng cơ thể.',
+          desktop: '/shared/projects-media/conhon/hinh-nhon-v2-desktop.webp',
+          mobile: '/shared/projects-media/conhon/hinh-nhon-v2-mobile.webp'
+        },
+        {
+          title: 'Hình ảnh & video',
+          caption: 'Không gian tư liệu ghi lại không khí hội chơi, câu Thai và các hoạt động văn hóa tại An Nhơn.',
+          desktop: '/shared/projects-media/conhon/hinh-anh-video-v2-desktop.webp',
+          mobile: '/shared/projects-media/conhon/hinh-anh-video-v2-mobile.webp'
+        },
+        {
+          title: 'Ý nghĩa các danh vật',
+          caption: 'Tư liệu giải thích nguồn gốc, nhóm ý nghĩa và giá trị văn hóa của 40 danh vật Cổ Nhơn.',
+          desktop: '/shared/projects-media/conhon/y-nghia-v2-desktop.webp',
+          mobile: '/shared/projects-media/conhon/y-nghia-v2-mobile.webp'
         }
       ]
     },
     {
       id: 'vanhien',
+      slug: 'van-hien',
       category: 'ai',
       featured: true,
       title: 'Văn Hiến — Dạy học Ngữ văn với AI',
@@ -625,6 +639,7 @@
     },
     {
       id: 'bluesteam',
+      slug: 'bluesteam',
       category: 'education',
       featured: false,
       title: 'BlueSTEAM — Lớp học khám phá đại dương',
@@ -691,12 +706,18 @@
     return PROJECT_CASES.find(function(p) { return p.id === projectId; }) || PROJECT_CASES[0];
   }
 
+  function projectPath(project) {
+    var item = typeof project === 'string' ? getProject(project) : project;
+    return item && item.slug ? '/work/' + item.slug : '/work';
+  }
+
   var ProjectsCatalog = {
     ICONS: ICONS,
     TECH_CONVEYOR: TECH_CONVEYOR,
     COLORS: COLORS,
     PROJECT_CASES: PROJECT_CASES,
-    getProject: getProject
+    getProject: getProject,
+    projectPath: projectPath
   };
 
   if (typeof module !== 'undefined' && module.exports) {

@@ -11,6 +11,11 @@
   var Catalog = (typeof window !== 'undefined' && window.ProjectsCatalog) ? window.ProjectsCatalog : {};
   var ICONS = Catalog.ICONS || {};
   var PROJECT_CASES = Catalog.PROJECT_CASES || [];
+  var projectPath = Catalog.projectPath || function(project) {
+    return project && project.slug ? '/work/' + project.slug : '/work';
+  };
+  var PROJECT_DIRECTORY_ORDER = ['bluesteam', 'conhon', 'nostime', 'fabsolution', 'dealer', 'engpath', 'suky', 'vanhien'];
+  var HOME_TITLE = document.title;
   var getProject = Catalog.getProject || function(id) {
     if (!PROJECT_CASES || !PROJECT_CASES.length) return null;
     for (var i = 0; i < PROJECT_CASES.length; i++) {
@@ -22,6 +27,44 @@
   var lastFocusedElement = null;
   var lockedScrollY = 0;
   var lockedBodyPadding = '';
+
+  function normalizedPath() {
+    var pathname = window.location.pathname || '/';
+    if (pathname.length > 1 && pathname.charAt(pathname.length - 1) === '/') {
+      pathname = pathname.slice(0, -1);
+    }
+    return pathname || '/';
+  }
+
+  function getProjectPath(projectId) {
+    var project = getProject(projectId);
+    return project ? projectPath(project) : '/work';
+  }
+
+  function getProjectIdFromPath(pathname) {
+    var cleanPath = pathname || normalizedPath();
+    if (cleanPath === '/work') return null;
+    if (cleanPath.indexOf('/work/') !== 0) return null;
+    var slug = cleanPath.slice('/work/'.length);
+    for (var i = 0; i < PROJECT_CASES.length; i++) {
+      var project = PROJECT_CASES[i];
+      if (project.slug === slug || (project.legacySlugs && project.legacySlugs.indexOf(slug) !== -1)) return project.id;
+    }
+    return null;
+  }
+
+  function isProjectRoute(pathname) {
+    return pathname === '/work' || Boolean(getProjectIdFromPath(pathname));
+  }
+
+  function pushProjectRoute(pathname) {
+    if (normalizedPath() === pathname) {
+      syncRoute();
+      return;
+    }
+    history.pushState({ projectPopup: true }, '', pathname);
+    syncRoute();
+  }
 
   function lockPageScroll() {
     lockedScrollY = window.scrollY || window.pageYOffset || 0;
@@ -424,6 +467,7 @@
     modal.classList.add('open');
     modal.setAttribute('aria-hidden', 'false');
     lockPageScroll();
+    document.title = project.title + ' | Xlinhx';
 
     var closeBtn = modal.querySelector('.modal-close-pill') || modal.querySelector('[data-close-modal]');
     if (closeBtn) closeBtn.focus();
@@ -447,8 +491,7 @@
   }
 
   function backToProjectsDirectory() {
-    closeProjectDetail();
-    openAllProjectsModal();
+    pushProjectRoute('/work');
   }
 
   function openAllProjectsModal() {
@@ -457,8 +500,7 @@
 
     var body = document.getElementById('all-projects-content');
     if (body) {
-      var validIds = ['bluesteam', 'conhon', 'nostime', 'fabsolution', 'dealer', 'engpath', 'suky', 'vanhien'];
-      var activeProjects = validIds.map(function(id) {
+      var activeProjects = PROJECT_DIRECTORY_ORDER.map(function(id) {
         return getProject(id);
       }).filter(function(project) {
         return Boolean(project);
@@ -466,23 +508,18 @@
       var html = '<div class="all-projects-grid">';
       activeProjects.forEach(function(p, i) {
         var num = (i + 1) < 10 ? '0' + (i + 1) : '' + (i + 1);
-        html += '<div class="directory-card" data-project="' + p.id + '">' +
+        html += '<a class="directory-card" href="' + getProjectPath(p.id) + '" aria-haspopup="dialog" data-project="' + p.id + '">' +
           '<div class="directory-thumb"><img src="' + p.cover + '" alt="' + p.title + '" loading="eager"></div>' +
           '<div class="directory-info">' +
             '<div class="card-num-type">Dự án ' + num + ' · ' + p.time + '</div>' +
             '<h4 class="directory-title">' + p.title + '</h4>' +
             '<div class="directory-tag">' + p.tag + '</div>' +
           '</div>' +
-        '</div>';
+          '</a>';
       });
       html += '</div>';
       body.innerHTML = html;
 
-      body.querySelectorAll('.directory-card[data-project]').forEach(function(card) {
-        card.addEventListener('click', function() {
-          openProjectDetail(card.dataset.project);
-        });
-      });
     }
 
     modal.classList.add('open');
@@ -508,6 +545,41 @@
         lastFocusedElement.focus();
       }
     }
+  }
+
+  function dismissCurrentPopup() {
+    if (history.state && history.state.projectPopup) {
+      history.back();
+      return;
+    }
+
+    // A shared /work URL may be the first entry in a tab.
+    history.replaceState(null, '', '/#projects');
+    syncRoute();
+    var section = document.getElementById('projects');
+    if (section) section.scrollIntoView({ behavior: 'instant' });
+  }
+
+  function syncRoute() {
+    var route = normalizedPath();
+    var projectId = getProjectIdFromPath(route);
+
+    if (route === '/work') {
+      closeProjectDetail();
+      openAllProjectsModal();
+      document.title = 'Tất cả dự án | Xlinhx';
+      return;
+    }
+
+    if (projectId) {
+      closeAllProjectsModal();
+      openProjectDetail(projectId);
+      return;
+    }
+
+    closeProjectDetail();
+    closeAllProjectsModal();
+    document.title = HOME_TITLE;
   }
 
   // Keyboard navigation & global listeners
@@ -540,12 +612,12 @@
         return;
       }
       if (isDetailOpen) {
-        closeProjectDetail();
+        dismissCurrentPopup();
         return;
       }
       var allModal = document.getElementById('all-projects-modal');
       if (allModal && allModal.classList.contains('open')) {
-        closeAllProjectsModal();
+        dismissCurrentPopup();
         return;
       }
     }
@@ -557,7 +629,7 @@
     if (detailModal) {
       detailModal.addEventListener('click', function(e) {
         if (e.target.classList.contains('modal-backdrop')) {
-          closeProjectDetail();
+          dismissCurrentPopup();
         }
       });
     }
@@ -566,7 +638,7 @@
     if (allModal) {
       allModal.addEventListener('click', function(e) {
         if (e.target.classList.contains('modal-backdrop') || e.target.closest('[data-close-all-modal]')) {
-          closeAllProjectsModal();
+          dismissCurrentPopup();
         }
       });
     }
@@ -577,16 +649,16 @@
   // after the directory is rebuilt dynamically.
   document.addEventListener('click', function(e) {
     var allButton = e.target.closest && e.target.closest('#open-all-projects-btn');
-    if (allButton) {
+    if (allButton && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
       e.preventDefault();
-      openAllProjectsModal();
+      pushProjectRoute('/work');
       return;
     }
 
     var projectCard = e.target.closest && e.target.closest('.project-card[data-project], .directory-card[data-project]');
-    if (projectCard) {
+    if (projectCard && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
       e.preventDefault();
-      openProjectDetail(projectCard.getAttribute('data-project'));
+      pushProjectRoute(getProjectPath(projectCard.getAttribute('data-project')));
     }
   });
 
@@ -595,8 +667,16 @@
     var projectCard = e.target.closest && e.target.closest('.project-card[data-project], .directory-card[data-project]');
     if (!projectCard) return;
     e.preventDefault();
-    openProjectDetail(projectCard.getAttribute('data-project'));
+    pushProjectRoute(getProjectPath(projectCard.getAttribute('data-project')));
   });
+
+  window.addEventListener('popstate', syncRoute);
+
+  // Resolve a shared /work URL after the DOM is ready. On the home page this
+  // is a no-op and preserves the normal section layout.
+  if (isProjectRoute(normalizedPath())) {
+    syncRoute();
+  }
 
   // Export functions to window
   window.openProjectDetail = openProjectDetail;
